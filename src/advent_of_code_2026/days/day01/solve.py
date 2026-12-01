@@ -22,7 +22,17 @@ class Day01(Day[list[int]]):
         print(math.prod([v[0] for v in sorted_common_ids[:3]]))
 
     def part_2(self) -> Any:
-        raise NotImplementedError
+        most_common_ids = defaultdict(lambda: 0)
+
+        for id in self.puzzle_input:
+            most_common_ids[id] += 1
+
+        sorted_common_ids = sorted(
+            most_common_ids.items(),
+            key=lambda x: x[1],
+        )
+
+        print(math.prod([v[0] for v in sorted_common_ids[:3]]))
 
 
 if __name__ == "__main__":
