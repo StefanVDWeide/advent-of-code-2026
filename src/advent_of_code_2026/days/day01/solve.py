@@ -15,6 +15,7 @@ class Day01(Day[list[int]]):
         for id in self.puzzle_input:
             most_common_ids[id] += 1
 
+        # Reverse for the most common first
         sorted_common_ids = sorted(
             most_common_ids.items(), key=lambda x: x[1], reverse=True
         )
@@ -27,6 +28,7 @@ class Day01(Day[list[int]]):
         for id in self.puzzle_input:
             most_common_ids[id] += 1
 
+        # DONT't reverse for the most common first
         sorted_common_ids = sorted(
             most_common_ids.items(),
             key=lambda x: x[1],
