@@ -3,12 +3,33 @@ from typing import Any
 from advent_of_code_2026.days.abc import Day
 
 
-class Day03(Day[str]):
-    def parse_data(self, raw_data: str) -> str:
-        return raw_data
+class Day03(Day[list[list[str]]]):
+    def parse_data(self, raw_data: str) -> list[list[str]]:
+        return [[c for c in line] for line in raw_data.splitlines()]
 
     def part_1(self) -> Any:
-        raise NotImplementedError
+        """
+        Per row we need the find the index of each tree. Then for each pair we need the distance from left to right.
+        Then we can go to the row that is the same distance down and see if the same x coordinates exists. For example:
+
+        .#..# -> 2 points between the tree, meaning we for a square we have to go 2 rows down
+        .....
+        .....
+        .#..# -> This is 2 rows down from the one above, and has the trees in the same place. A square!
+        .....
+
+        Repeating the step above for each pair of trees in a row should give us the result
+
+        """
+
+        for row_index, row in enumerate(self.puzzle_input):
+            index_list = []
+
+            for point_index, point in enumerate(row):
+                if point == "#":
+                    index_list.append(point_index)
+
+            print(f"Row number {row_index}: {index_list}")
 
     def part_2(self) -> Any:
         raise NotImplementedError
