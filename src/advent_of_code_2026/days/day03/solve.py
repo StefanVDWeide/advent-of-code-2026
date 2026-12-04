@@ -1,4 +1,4 @@
-from itertools import pairwise
+from itertools import combinations
 from typing import Any
 
 from advent_of_code_2026.days.abc import Day
@@ -20,6 +20,7 @@ class Day03(Day[list[list[str]]]):
         .....
 
         Repeating the step above for each pair of trees in a row should give us the result
+        Need to make sure that the row index is used as an offset to go down, going from the start won't work
 
         """
 
@@ -33,13 +34,18 @@ class Day03(Day[list[list[str]]]):
 
             index_lists.append(index_list)
 
-        print(len(index_lists))
+        squares = 0
+        for i, row in enumerate(index_lists):
+            for a, b in combinations(row, 2):
+                offset = i + (b - a)
+                if offset >= len(index_lists):
+                    continue
+                target = index_lists[offset]
+                if a in target and b in target:
+                    squares += 1
 
-        for row in index_lists:
-            for a, b in pairwise(row):
-                print(
-                    f"the first point is {a} and the second {b}. The distance is {b - a}"
-                )
+        print(f"Number of squares: {squares}")
+        return squares
 
     def part_2(self) -> Any:
         raise NotImplementedError
