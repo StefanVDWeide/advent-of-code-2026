@@ -51,7 +51,44 @@ class Day03(Day[list[list[str]]]):
         return squares
 
     def part_2(self) -> Any:
-        raise NotImplementedError
+        """
+        This one was dificult. The two diagonals of a square in this part:
+
+        1. cross at the same centre point,
+        2. are the same length, and
+        3. are at 90° to each other.
+
+        So finding 2 opposite corners we can use that to find the other two. For example:
+
+        .#...  -> (1,0) and (3,4) are opposite corners, so dx = 2 and dy = 4
+        ....#  -> (4,1) is the centre minus half of the rotated diagonal (-dy, dx)
+        .....
+        #....  -> (0,3) is the centre plus half of the rotated diagonal (-dy, dx)
+        ...#.
+
+        Both corners have a tree, so it's a square
+        Every square has 2 diagonals, so each square gets found twice and we need to divide by 2 at the end
+        """
+
+        # Each tree becomes an (x, y) coordinate, a set makes checking for a tree a fast lookup
+        points = {
+            (x, y)
+            for y, row in enumerate(self.puzzle_input)
+            for x, c in enumerate(row)
+            if c == "#"
+        }
+
+        count = 0
+        # Try every pair of trees as a diagonal
+        for (x1, y1), (x2, y2) in combinations(points, 2):
+            dx, dy = x2 - x1, y2 - y1
+            sx, sy = x1 + x2 - dy, y1 + y2 + dx
+            tx, ty = x1 + x2 + dy, y1 + y2 - dx
+            if sx % 2 or sy % 2:
+                continue
+            if (sx // 2, sy // 2) in points and (tx // 2, ty // 2) in points:
+                count += 1
+        return count // 2
 
 
 if __name__ == "__main__":
