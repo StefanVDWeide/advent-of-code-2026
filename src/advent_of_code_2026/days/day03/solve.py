@@ -37,9 +37,12 @@ class Day03(Day[list[list[str]]]):
         squares = 0
         for i, row in enumerate(index_lists):
             for a, b in combinations(row, 2):
+                # We can't start at the beginning if we move down like the docstring says
                 offset = i + (b - a)
+
                 if offset >= len(index_lists):
                     continue
+
                 target = index_lists[offset]
                 if a in target and b in target:
                     squares += 1
